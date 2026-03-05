@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터 조회</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            height: 48px;
+            background: #333333;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 24px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav a {
+            padding: 8px 16px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav a.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .content {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #323130;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 15px;
+            color: #605e5c;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 14px 0;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #0078d4;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #106ebe;
+        }
+
+        .btn-secondary {
+            background: #f3f2f1;
+            color: #323130;
+        }
+
+        .btn-secondary:hover {
+            background: #edebe9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">경영분석</div>
+        <nav class="nav">
+            <a href="/" class="active">홈</a>
+            <a href="/chat/">챗봇</a>
+            <a href="/powerbi/">분석</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="content">
+            <h1>Text2SQL 챗봇 PoC</h1>
+            <p>반도체 공정 데이터 조회 및 분석을 위한 챗봇입니다.</p>
+            <div class="buttons">
+                <a href="/powerbi/" class="btn btn-primary">대시보드 열기</a>
+                <a href="/chat/" class="btn btn-secondary">챗봇 열기</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

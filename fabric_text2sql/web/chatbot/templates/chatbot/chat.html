@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터 조회 챗봇</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/chat.css' %}?v=20260214_1">
+</head>
+<body data-chat-category="{{ chat_category }}">
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">대화 기록</h2>
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <svg fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                    </svg>
+                    새 대화
+                </button>
+            </div>
+            <div class="session-list" id="session-list"></div>
+            <button class="sidebar-close-btn" id="sidebar-close-btn">×</button>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar: 왼쪽 로고 | 가운데 홈/챗봇/분석 | 오른쪽 카테고리 -->
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="hamburger-btn" id="hamburger-btn">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div class="logo">경영분석</div>
+                </div>
+                <div class="top-bar-center">
+                    <nav class="nav">
+                        <a href="/" class="nav-btn">홈</a>
+                        <a href="/chat/production/" class="nav-btn active">챗봇</a>
+                        <a href="/powerbi/" class="nav-btn">분석</a>
+                    </nav>
+                </div>
+                <div class="top-bar-right">
+                    <nav class="nav nav-categories">
+                        {% for slug, info in chat_categories.items %}
+                        <a href="/chat/{{ slug }}/" class="nav-cat-btn {% if slug == chat_category %}active{% endif %}">{{ info.label }}</a>
+                        {% endfor %}
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Chat Area -->
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages"></div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="input-container">
+                <input type="text" id="user-input" placeholder="데이터에 대해 질문하세요..." autocomplete="off">
+                <button id="send-btn">
+                    <svg fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
+                    </svg>
+                    전송
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/chat.js' %}?v=20260214_1"></script>
+</body>
+</html>

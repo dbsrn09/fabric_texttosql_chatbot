@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터베이스 분석</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f3f2f1;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #323130;
+        }
+        .nav {
+            background: white;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav a {
+            margin-right: 16px;
+            color: #0078d4;
+            text-decoration: none;
+        }
+        .table-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .table-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0078d4;
+        }
+        .table-info {
+            font-size: 14px;
+            color: #605e5c;
+            margin-bottom: 8px;
+        }
+        .columns {
+            font-size: 13px;
+            color: #323130;
+            padding: 8px;
+            background: #f3f2f1;
+            border-radius: 2px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #605e5c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/">홈</a>
+            <a href="/chat/">챗봇</a>
+            <a href="/powerbi/">분석 대시보드</a>
+        </div>
+        
+        <h1>데이터베이스 분석</h1>
+        <div id="tables-list" class="loading">데이터 로딩 중...</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/db/analyze/');
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    displayTables(result.tables);
+                } else {
+                    document.getElementById('tables-list').innerHTML = `<p style="color:red;">오류: ${result.error}</p>`;
+                }
+            } catch (error) {
+                document.getElementById('tables-list').innerHTML = `<p style="color:red;">데이터 로드 실패: ${error}</p>`;
+            }
+        });
+        
+        function escapeHtml(s) {
+            if (s == null || s === undefined) return '';
+            const div = document.createElement('div');
+            div.textContent = String(s);
+            return div.innerHTML;
+        }
+        function displayTables(tables) {
+            const container = document.getElementById('tables-list');
+            container.innerHTML = '';
+            
+            tables.forEach(table => {
+                const card = document.createElement('div');
+                card.className = 'table-card';
+                const name = escapeHtml(table.name);
+                const columnsSafe = (table.columns || []).map(escapeHtml).join(', ');
+                card.innerHTML = `
+                    <div class="table-name">${name}</div>
+                    <div class="table-info">행 수: ${Number(table.row_count).toLocaleString()}개</div>
+                    <div class="table-info">컬럼: ${(table.columns || []).length}개</div>
+                    <div class="columns">${columnsSafe}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
